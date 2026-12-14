@@ -3,13 +3,14 @@
    The photo dictates the card height and is never cropped (no object-fit anywhere).
    Site fonts and tokens (measured from the live page): Neue Haas Grotesk Display Pro, Nexa for labels,
    ink #1d1d1d, 700 headings, 3px radius. Spacing on an 8px scale.
-   ONE colour: the orange of the Aventador SVJ 63 livery (sampled #d5572c, darkened to #bb4b25 for AA 5.1:1), used once — the label text. */
+   ONE colour: the blue of the Rolls-Royce Corniche in the photo, used once: the label plate (text #2f5479 on #e8eef5, 6.7:1). */
 
 /* ---------- tokens + card ---------- */
 dialog.pcm-pop {
   --ink: #1d1d1d;
   --muted: #555;
-  --accent: #bb4b25;
+  --accent: #2f5479;      /* Rolls-Royce Corniche blue from the photo, deepened for text */
+  --accent-tint: #e8eef5; /* same hue, quiet plate behind the label; text on it 6.7:1 */
   --floor: #d5d0cc; /* the photo's own floor tone */
   /* the photo's bottom edge, sampled left to right: fill below the photo matches it with no visible line */
   --floor-edge: linear-gradient(90deg, #c4bfbb 0%, #d5d1cc 20%, #d7d0cd 40%, #d7d1cd 50%, #d1ccc7 60%, #d1cbc7 80%, #c3bcbb 100%);
@@ -75,10 +76,15 @@ dialog.pcm-pop:focus { outline: none; }
   padding: var(--s4) var(--s5); /* 32px block keeps the text column within the photo height: card = photo height */
 }
 .pcm-pop__label {
+  justify-self: start;
+  width: fit-content;
   margin: 0 0 var(--gap-label);
+  padding: 6px 10px 5px;
+  border-radius: 3px;
+  background: var(--accent-tint);
   font-family: "Nexa", Arial, sans-serif;
   font-size: 14px;
-  font-weight: 500;
+  font-weight: bold;
   line-height: 1.4;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -194,4 +200,11 @@ html.pcm-lock { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .pcm-pop[open],
   .pcm-pop[open]::backdrop { animation: none; }
+}
+
+/* safety net: if the dialog is ever left open without the top layer (e.g. restored from the back/forward cache),
+   it still sits above the whole page and dims it */
+dialog.pcm-pop[open]:not(:modal) {
+  z-index: 2147483647;
+  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.72);
 }

@@ -331,23 +331,7 @@ var ecs_ajax_params = {"ajaxurl":"https:\/\/www.privatecollectionmotors.com\/wp-
 					</div>
 				</div>
 			</div>
-			<!-- Meta Pixel Code - owned by lyfted agency X AAN -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '429900486019949');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=429900486019949&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+			
 		</header>
 
 		<div class="clearfix"></div>
@@ -1469,7 +1453,7 @@ $('a.hidden-sm').removeClass('checked')
 <chat-widget style="--chat-widget-primary-color: #000000; --chat-widget-active-color:#000000 ;--chat-widget-bubble-color: #000000" location-id="4AGtFCSTAYaCG9JzuPtQ" prompt-avatar="https://widgets.leadconnectorhq.com/chat-widget/assets/defaultAvatar.png" agency-name="Lyfted Agency" agency-website="" ></chat-widget> <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" > </script>
 
 <!-- PCM mockup: website-update pop-up -->
-<link rel="stylesheet" href="mockup/notice.css?v=7">
+<link rel="stylesheet" href="mockup/notice.css?v=8">
 <dialog class="pcm-pop" id="pcm-pop" tabindex="-1" aria-labelledby="pcm-pop-title" aria-describedby="pcm-pop-text">
   <figure class="pcm-pop__media"><img src="mockup/collection.jpg" alt="Lamborghini Aventador SVJ 63, Mercedes-Benz 300SL Gullwing, Rolls-Royce Corniche, Porsche 911 and Chevrolet Corvette from the Private Collection Motors collection" width="1546" height="961"></figure>
   <div class="pcm-pop__body">
@@ -1491,13 +1475,19 @@ $('a.hidden-sm').removeClass('checked')
   if (!d || typeof d.showModal !== 'function') return;
   var html = document.documentElement;
   function close() { d.close(); }
+  // always open as a true modal (top layer + backdrop); if anything left it open non-modally, reopen it
+  function open() {
+    if (d.open && d.matches(':modal')) return;
+    if (d.open) d.close();
+    try { d.showModal(); } catch (e) { d.setAttribute('open', ''); }
+    html.classList.add('pcm-lock');
+    d.focus({ preventScroll: true });
+  }
   d.addEventListener('close', function () { html.classList.remove('pcm-lock'); });
   d.querySelector('.pcm-pop__close').addEventListener('click', close);
   d.addEventListener('click', function (e) { if (e.target === d) close(); }); // backdrop
-  window.addEventListener('load', function () {
-    d.showModal(); html.classList.add('pcm-lock');
-    d.focus({ preventScroll: true });
-  });
+  if (document.readyState === 'complete') open(); else window.addEventListener('load', open);
+  window.addEventListener('pageshow', function (e) { if (e.persisted || (d.open && !d.matches(':modal'))) open(); }); // back/forward cache restore
 })();
 </script>
 </body>
