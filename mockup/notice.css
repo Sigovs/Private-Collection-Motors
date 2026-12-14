@@ -3,16 +3,16 @@
    The photo dictates the card height and is never cropped (no object-fit anywhere).
    Site fonts and tokens (measured from the live page): Neue Haas Grotesk Display Pro, Nexa for labels,
    ink #1d1d1d, 700 headings, 3px radius. Spacing on an 8px scale.
-   ONE colour: the car's red (#b10c1a, sampled), used once — the label text. */
+   ONE colour: the orange of the Aventador SVJ 63 livery (sampled #d5572c, darkened to #bb4b25 for AA 5.1:1), used once — the label text. */
 
 /* ---------- tokens + card ---------- */
 dialog.pcm-pop {
   --ink: #1d1d1d;
   --muted: #555;
-  --accent: #b10c1a;
-  --floor: #f7f7f7; /* the photo's own floor tone */
-  /* the photo's bottom edge, sampled left to right (#f7 to #f0): fill below the photo matches it with no visible line */
-  --floor-edge: linear-gradient(90deg, #f7f7f7 0%, #f7f7f7 45%, #f5f5f5 60%, #f1f1f1 80%, #f0f0f0 100%);
+  --accent: #bb4b25;
+  --floor: #d5d0cc; /* the photo's own floor tone */
+  /* the photo's bottom edge, sampled left to right: fill below the photo matches it with no visible line */
+  --floor-edge: linear-gradient(90deg, #c4bfbb 0%, #d5d1cc 20%, #d7d0cd 40%, #d7d1cd 50%, #d1ccc7 60%, #d1cbc7 80%, #c3bcbb 100%);
   --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px;
 
   /* group rhythm (desktop) */
@@ -25,7 +25,7 @@ dialog.pcm-pop {
   /* geometry: photo column P at native 3:2, text column T */
   --g: clamp(24px, 4vw, 48px);
   --T: clamp(360px, 32vw, 460px);
-  --P: min(1240px - var(--T), 100vw - 2 * var(--g) - var(--T), (100dvh - 48px) * 1.5);
+  --P: min(1240px - var(--T), 100vw - 2 * var(--g) - var(--T), (100dvh - 48px) * 1546 / 961);
 
   position: fixed;
   inset: 0;
@@ -55,13 +55,14 @@ dialog.pcm-pop:focus { outline: none; }
 .pcm-pop__media {
   margin: 0;
   align-self: stretch;
-  background: var(--floor) var(--floor-edge);
+  /* where the text column is taller than the photo, the photo's own floor continues below it: no seam, no invented tone */
+  background: var(--floor) url("collection-floor.png") left top / 100% 100% no-repeat; /* collection-floor.png = the photo's last 12 rows, averaged and blurred sideways */
 }
 .pcm-pop__media img {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 1546 / 961;
 }
 
 /* ---------- text column ---------- */
@@ -71,7 +72,7 @@ dialog.pcm-pop:focus { outline: none; }
   gap: var(--gap-group);
   height: 100%;
   box-sizing: border-box;
-  padding: var(--s5);
+  padding: var(--s4) var(--s5); /* 32px block keeps the text column within the photo height: card = photo height */
 }
 .pcm-pop__label {
   margin: 0 0 var(--gap-label);
@@ -94,6 +95,7 @@ dialog.pcm-pop:focus { outline: none; }
   color: var(--ink);
 }
 .pcm-pop__text {
+  text-wrap: pretty;
   margin: 0 0 var(--gap-cta);
   font-size: 17px;
   font-weight: 500;
