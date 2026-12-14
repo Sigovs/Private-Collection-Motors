@@ -104,7 +104,8 @@ dialog.pcm-pop:focus { outline: none; }
 }
 
 /* ---------- call ---------- */
-.pcm-pop__call {
+.pcm-pop .pcm-pop__call {
+  font-family: "Neue Haas Grotesk Display Pro", Arial, sans-serif; /* the site's button face; pinned, the site's link rule otherwise swaps it to Nexa */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -167,7 +168,7 @@ html.pcm-lock { overflow: hidden; }
 /* ---------- 900–1199.98: narrower text column ---------- */
 @media (min-width: 900px) and (max-width: 1199.98px) {
   .pcm-pop__body { padding: var(--s4); }
-  .pcm-pop__call { font-size: 18px; }
+  .pcm-pop .pcm-pop__call { font-size: 18px; }
 }
 
 /* ---------- mobile: stacked, photo full-bleed on top ---------- */
@@ -185,7 +186,7 @@ html.pcm-lock { overflow: hidden; }
   .pcm-pop__body { height: auto; padding: var(--s3); }
   .pcm-pop .pcm-pop__title { font-size: clamp(26px, 7.4vw, 32px); line-height: 1.08; }
   .pcm-pop__text { font-size: 16px; }
-  .pcm-pop__call { height: 52px; font-size: 18px; }
+  .pcm-pop .pcm-pop__call { height: 52px; font-size: 18px; }
   /* weekdays on their own line, so the hours never wrap on a dangling separator */
   .pcm-pop__sep--day { display: block; height: 0; overflow: hidden; }
 }
