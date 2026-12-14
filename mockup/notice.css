@@ -1,0 +1,194 @@
+/* PCM — "website update · viewing by appointment" pop-up.
+   Idea: the car shown whole, like a print hung beside the notice — one thing to do: call to see it.
+   The photo dictates the card height and is never cropped (no object-fit anywhere).
+   Site fonts and tokens (measured from the live page): Neue Haas Grotesk Display Pro, Nexa for labels,
+   ink #1d1d1d, 700 headings, 3px radius. Spacing on an 8px scale.
+   ONE colour: the car's red (#b10c1a, sampled), used once — the label text. */
+
+/* ---------- tokens + card ---------- */
+dialog.pcm-pop {
+  --ink: #1d1d1d;
+  --muted: #555;
+  --accent: #b10c1a;
+  --floor: #f7f7f7; /* the photo's own floor tone */
+  /* the photo's bottom edge, sampled left to right (#f7 to #f0): fill below the photo matches it with no visible line */
+  --floor-edge: linear-gradient(90deg, #f7f7f7 0%, #f7f7f7 45%, #f5f5f5 60%, #f1f1f1 80%, #f0f0f0 100%);
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px;
+
+  /* group rhythm (desktop) */
+  --gap-group: var(--s3);
+  --gap-label: var(--s2);
+  --gap-cta: var(--s3);
+  --gap-meta: var(--s2);
+  --close-inset: var(--s2);
+
+  /* geometry: photo column P at native 3:2, text column T */
+  --g: clamp(24px, 4vw, 48px);
+  --T: clamp(360px, 32vw, 460px);
+  --P: min(1240px - var(--T), 100vw - 2 * var(--g) - var(--T), (100dvh - 48px) * 1.5);
+
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: calc(var(--P) + var(--T));
+  max-width: none;
+  height: fit-content;
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  overflow: hidden;
+  color: var(--ink);
+  background: #fff;
+  font-family: "Neue Haas Grotesk Display Pro", Arial, sans-serif;
+}
+dialog.pcm-pop[open] {
+  display: grid;
+  grid-template-columns: var(--P) var(--T);
+  align-items: start;
+}
+dialog.pcm-pop:focus { outline: none; }
+.pcm-pop::backdrop { background: rgba(0, 0, 0, 0.72); }
+
+/* ---------- photo ---------- */
+.pcm-pop__media {
+  margin: 0;
+  align-self: stretch;
+  background: var(--floor) var(--floor-edge);
+}
+.pcm-pop__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+
+/* ---------- text column ---------- */
+.pcm-pop__body {
+  display: grid;
+  align-content: center;
+  gap: var(--gap-group);
+  height: 100%;
+  box-sizing: border-box;
+  padding: var(--s5);
+}
+.pcm-pop__label {
+  margin: 0 0 var(--gap-label);
+  font-family: "Nexa", Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.pcm-pop .pcm-pop__title {
+  margin: 0;
+  font-family: "Neue Haas Grotesk Display Pro", Arial, sans-serif;
+  font-size: clamp(32px, calc(var(--T) * 0.095), 44px);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--ink);
+}
+.pcm-pop__text {
+  margin: 0 0 var(--gap-cta);
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+/* ---------- call ---------- */
+.pcm-pop__call {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 var(--s3);
+  border-radius: 3px;
+  background: var(--ink);
+  color: #fff !important;
+  font-size: 20px;
+  font-weight: 400;
+  white-space: nowrap;
+  text-decoration: none !important;
+  transition: background-color 0.2s ease;
+}
+.pcm-pop__call:hover { background: #000; }
+.pcm-pop__call svg { flex: none; width: 18px; height: 18px; fill: currentColor; }
+
+.pcm-pop__meta {
+  margin: var(--gap-meta) 0 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.pcm-pop__meta > span { display: block; }
+.pcm-pop__meta .nw { display: inline; white-space: nowrap; }
+.pcm-pop__sep { white-space: pre; }
+
+/* ---------- close ---------- */
+.pcm-pop__close {
+  position: absolute;
+  top: var(--close-inset);
+  right: var(--close-inset);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  cursor: pointer;
+}
+.pcm-pop__close:hover { background: #fff; }
+.pcm-pop__close svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; }
+
+.pcm-pop__call:focus-visible,
+.pcm-pop__close:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ---------- motion ---------- */
+.pcm-pop[open] { animation: pcm-pop-in 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.pcm-pop[open]::backdrop { animation: pcm-fade 0.4s ease; }
+@keyframes pcm-pop-in { from { opacity: 0; transform: translateY(16px); } }
+@keyframes pcm-fade { from { opacity: 0; } }
+
+html.pcm-lock { overflow: hidden; }
+
+/* ---------- 900–1199.98: narrower text column ---------- */
+@media (min-width: 900px) and (max-width: 1199.98px) {
+  .pcm-pop__body { padding: var(--s4); }
+  .pcm-pop__call { font-size: 18px; }
+}
+
+/* ---------- mobile: stacked, photo full-bleed on top ---------- */
+@media (max-width: 899.98px) {
+  dialog.pcm-pop {
+    --gap-group: var(--s2);
+    --gap-label: var(--s1);
+    --gap-cta: var(--s2);
+    --gap-meta: 12px;
+    --close-inset: var(--s1);
+    width: calc(100vw - 24px);
+    max-height: calc(100dvh - 24px);
+  }
+  dialog.pcm-pop[open] { grid-template-columns: 1fr; }
+  .pcm-pop__body { height: auto; padding: var(--s3); }
+  .pcm-pop .pcm-pop__title { font-size: clamp(26px, 7.4vw, 32px); line-height: 1.08; }
+  .pcm-pop__text { font-size: 16px; }
+  .pcm-pop__call { height: 52px; font-size: 18px; }
+  /* weekdays on their own line, so the hours never wrap on a dangling separator */
+  .pcm-pop__sep--day { display: block; height: 0; overflow: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcm-pop[open],
+  .pcm-pop[open]::backdrop { animation: none; }
+}
